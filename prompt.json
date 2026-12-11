@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-load",
+  "name": "Load",
+  "description": "1-minute system load average, coloured yellow when it reaches the number of CPUs.",
+  "target": "segment",
+  "side": "right",
+  "variable": "pr_load",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_LOAD_FILE": {
+      "type": "string",
+      "default": "/proc/loadavg",
+      "description": "File with the load average (Linux format)."
+    },
+    "PR_LOAD_INTERVAL": {
+      "type": "number",
+      "default": 30,
+      "description": "Seconds between sysctl calls on macOS."
+    },
+    "PR_LOAD_MIN": {
+      "type": "string",
+      "default": "0",
+      "description": "Minimum load to show, a number such as \"0.5\". \"0\" shows it always."
+    },
+    "PR_LOAD_SYMBOL": {
+      "type": "string",
+      "default": "⇡",
+      "description": "Symbol before the load."
+    }
+  },
+  "variants": [
+    {
+      "id": "load",
+      "description": "Load average; yellow when at or above the CPU count.",
+      "sample": [
+        {
+          "text": "{PR_LOAD_SYMBOL} 0.42"
+        }
+      ]
+    }
+  ]
+}
