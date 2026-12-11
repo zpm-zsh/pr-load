@@ -22,7 +22,8 @@ typeset -gi _pr_load_ncpu=0
 # Number of CPUs, read once at load.
 function _pr_load_init() {
   if [[ -r /proc/cpuinfo ]]; then
-    local -a cpus=( ${(M)${(f)"$(</proc/cpuinfo)"}:#processor*} )
+    setopt local_options extended_glob
+    local -a cpus=( ${(M)${(f)"$(</proc/cpuinfo)"}:#processor[[:space:]]#:*} )
     _pr_load_ncpu=$#cpus
   elif (( $+commands[sysctl] )); then
     _pr_load_ncpu=$(command sysctl -n hw.ncpu 2>/dev/null)
@@ -31,6 +32,8 @@ function _pr_load_init() {
 
 # Sets _pr_load_value to the 1-minute load average, empty when unavailable.
 function _pr_load_read() {
+  local MATCH MBEGIN MEND
+  local -a match mbegin mend
   if [[ -r $PR_LOAD_FILE ]]; then
     local first
     read -r first _ < $PR_LOAD_FILE
@@ -72,6 +75,7 @@ function _pr_load() {
 }
 
 _pr_load_init
+unfunction _pr_load_init
 
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _pr_load

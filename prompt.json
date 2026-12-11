@@ -38,12 +38,29 @@
   "variants": [
     {
       "id": "load",
-      "description": "Load average; yellow when at or above the CPU count.",
+      "description": "Load average below the CPU count.",
       "sample": [
         {
           "text": "{PR_LOAD_SYMBOL} 0.42"
         }
       ]
+    },
+    {
+      "id": "busy",
+      "description": "Load at or above the CPU count (yellow). No flag expresses load, so this is documented only.",
+      "sample": [
+        {
+          "text": "{PR_LOAD_SYMBOL} 8.31",
+          "style": [
+            "yellow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Load below PR_LOAD_MIN or no load source readable.",
+      "sample": []
     }
   ]
 }
